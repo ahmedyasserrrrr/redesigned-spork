@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future of Luxury Living | Jezery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0A2540',
+                        accent: '#B8904D',
+                        soft: '#F4F7F9'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 40s ease infinite alternate',
+                        'fade-in-up': 'fadeInUp 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards',
+                        'scroll-down': 'scrollDown 2s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+
+            100% {
+                transform: scale(1.15) translate(-2%, -2%);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link-hover {
+            @apply relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-accent after:transition-all after:duration-300 hover:after:w-full;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translateY(10px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Typography Enhancements */
+        .editorial-content p {
+            @apply mb-8 text-gray-700 text-lg leading-[1.8] font-inter;
+        }
+
+        .drop-cap::first-letter {
+            @apply float-left text-7xl font-serif font-black mr-4 mt-2 text-brand leading-none;
+        }
+
+        .sticky-progress {
+            @apply fixed left-8 top-1/2 -translate-y-1/2 flex flex-col items-center gap-6 hidden xl:flex z-50;
+        }
+
+        .reading-bar {
+            @apply w-[2px] h-48 bg-gray-200 relative;
+        }
+
+        .reading-progress {
+            @apply absolute top-0 left-0 w-full bg-accent transition-all duration-300;
+            height: 0%;
+        }
+
+        .share-icon {
+            @apply w-10 h-10 rounded-full border border-gray-100 flex items-center justify-center text-gray-400 hover:text-brand hover:border-brand transition-all duration-300 bg-white;
+        }
+    </style>
+</head>
+
+<body class="bg-white selection:bg-accent/30 no-scrollbar">
+
+    <!-- Fixed Background for Parallax Effect -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden">
+        <div class="w-full h-full animate-ken-burns">
+            <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&auto=format&fit=crop&w=2560&q=90"
+                class="w-full h-full object-cover brightness-[0.7]" alt="Dubai Skyline Backdrop">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-white"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6 lg:py-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="home.html" class="flex items-center group">
+                <img src="logo_icon.svg" alt="Jezery Logo"
+                    class="w-16 h-16 lg:w-20 lg:h-20 transition-all duration-700 group-hover:rotate-[360deg] group-hover:scale-110 drop-shadow-2xl">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-white"
+                id="nav-links">
+                <a href="home.html" class="nav-link-hover">Home</a>
+                <a href="projects.html" class="nav-link-hover">Portfolio</a>
+                <a href="blog.html" class="text-accent underline underline-offset-8">Journal</a>
+                <a href="contact.html" class="nav-link-hover">Contact</a>
+                <a href="contact.html"
+                    class="ml-4 px-8 py-3 bg-brand text-white rounded-full hover:bg-accent transition-all duration-300 transform hover:scale-105 active:scale-95">Inquire</a>
+            </nav>
+
+            <!-- Mobile Toggle -->
+            <button id="menu-toggle" class="lg:hidden text-white p-2 focus:outline-none z-[60]">
+                <i class="fas fa-bars-staggered" id="menu-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-brand z-[55] opacity-0 pointer-events-none transition-all duration-500 overflow-hidden">
+        <div class="h-full flex flex-col justify-center items-center px-10">
+            <nav class="flex flex-col gap-10 text-white text-4xl font-serif italic text-center">
+                <a href="home.html" class="hover:text-accent transition-colors">Home</a>
+                <a href="projects.html" class="hover:text-accent transition-colors">Portfolio</a>
+                <a href="blog.html" class="text-accent">Journal</a>
+                <a href="contact.html" class="hover:text-accent transition-colors">Contact</a>
+            </nav>
+            <div class="mt-20 flex gap-8">
+                <a href="#" class="text-white/40 hover:text-white transition-colors text-2xl"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white/40 hover:text-white transition-colors text-2xl"><i
+                        class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reading Progress Indicator (Fixed Left) -->
+
+    <!-- Reading Progress Indicator (Fixed Left) -->
+    <div class="sticky-progress">
+        <p
+            class="rotate-90 text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-12 origin-center truncate">
+            Reading Progress</p>
+        <div class="reading-bar">
+            <div id="progressFill" class="reading-progress"></div>
+        </div>
+        <div class="flex flex-col gap-4 mt-8">
+            <a href="#" class="share-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="share-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="share-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </div>
+
+    <!-- Hero Content -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative">
+        <div class="max-w-4xl animate-fade-in-up">
+            <div class="flex items-center justify-center gap-3 mb-8">
+                <span
+                    class="px-4 py-1 bg-accent/20 backdrop-blur-md text-accent text-[10px] md:text-xs font-bold uppercase tracking-widest rounded-full border border-accent/30">Architecture</span>
+                <span class="text-white/60 text-[10px] md:text-xs font-medium uppercase tracking-widest">Oct 24,
+                    2024</span>
+            </div>
+            <h1
+                class="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-serif italic font-black text-white leading-tight mb-8 drop-shadow-2xl">
+                The Future of <span class="text-accent not-italic">Luxury</span> Living.
+            </h1>
+            <p class="text-base md:text-xl text-white/80 font-inter max-w-2xl mx-auto leading-relaxed drop-shadow-lg">
+                Explore how architectural brilliance and sustainable innovation are redefining the skyline of tomorrow's
+                most iconic city.
+            </p>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+            <span class="text-white/40 text-[10px] uppercase font-bold tracking-[0.4em]">Scroll Story</span>
+            <div class="w-px h-12 bg-white/20 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-accent animate-scroll-down"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 -mt-16 md:-mt-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="glass-panel rounded-[2rem] md:rounded-[3rem] p-6 sm:p-10 md:p-20 shadow-2xl overflow-hidden">
+
+                <!-- Editorial Layout -->
+                <article class="editorial-content max-w-3xl mx-auto">
+                    <p class="drop-cap text-lg md:text-xl text-gray-900 font-medium">
+                        Dubai has always been a city of superlatives. From the world's tallest building to the largest
+                        shopping malls, the city's skyline is a testament to human ambition. However, a new trend is
+                        emerging in the luxury real estate market—one that prioritizes experience, sustainability, and
+                        technological integration over mere scale.
+                    </p>
+
+                    <h2 class="text-2xl md:text-3xl font-serif font-black text-brand mb-8 mt-16 leading-tight">
+                        The Shift Towards Wellness and <span class="italic text-accent">Sustainability</span>
+                    </h2>
+
+                    <p>
+                        Modern luxury is no longer just about gold-plated faucets and marble floors. Today's discerning
+                        buyers are looking for homes that promote well-being. This includes advanced air filtration
+                        systems, circadian lighting, and seamless indoor-outdoor living spaces.
+                    </p>
+
+                    <blockquote class="my-12 md:my-16 pl-6 md:pl-12 border-l-4 border-accent relative">
+                        <i
+                            class="fas fa-quote-left absolute top-0 -left-4 text-3xl md:text-4xl text-accent/20 italic"></i>
+                        <p class="text-xl md:text-2xl font-serif italic text-brand leading-relaxed">
+                            "True luxury is about the things you don't see—it's about the air you breathe, the light
+                            that surrounds you, and the peace of mind that comes from living in a sustainable
+                            environment."
+                        </p>
+                        <footer class="mt-4 text-accent font-bold uppercase tracking-widest text-xs">— Liam Anderson,
+                            Principal Architect</footer>
+                    </blockquote>
+
+                    <!-- Parallax Mini Gallery - FIXED VISIBILITY -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 my-12 md:my-16">
+                        <div
+                            class="rounded-3xl overflow-hidden aspect-[4/5] shadow-xl transition-all duration-500 hover:scale-[1.02]">
+                            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover" alt="Luxury Interior">
+                        </div>
+                        <div
+                            class="rounded-3xl overflow-hidden aspect-[4/5] shadow-xl transition-all duration-500 hover:scale-[1.02]">
+                            <img src="https://images.unsplash.com/photo-1628592102751-ba82b198c26a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover" alt="Dubai Sunset">
+                        </div>
+                    </div>
+
+                    <h2 class="text-2xl md:text-3xl font-serif font-black text-brand mb-8 mt-16 md:mt-24 leading-tight">
+                        Architectural <span class="italic text-accent">Philosophy</span>: Beyond the Form
+                    </h2>
+                    <p>
+                        At Jezery, we believe that architecture is not merely about creating structures but about
+                        crafting experiences. The philosophy behind our latest developments focuses on the harmony
+                        between geometric precision and organic fluidity. Every curve of a balcony, every angle of a
+                        glass facade is calculated to optimize natural light while maintaining a sense of private
+                        sanctuary.
+                    </p>
+                    <p>
+                        In a city that never sleeps, the home must be a counterpoint—a place of absolute stillness. This
+                        is achieved through meticulous acoustic engineering and a layout that flows intuitively from
+                        the social centers of the house to the private retreats.
+                    </p>
+
+                    <div class="my-12 md:my-16 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1541343603417-062e08e61284?auto=format&fit=crop&w=1600&q=80"
+                            class="w-full aspect-square md:aspect-video object-cover" alt="Architectural Detail">
+                    </div>
+
+                    <h2 class="text-2xl md:text-3xl font-serif font-black text-brand mb-8 mt-16 md:mt-24 leading-tight">
+                        The Art of <span class="italic text-accent">Materiality</span>
+                    </h2>
+                    <p>
+                        The selection of materials is where a concept becomes a reality. We source rare marbles from the
+                        heart of Carrara, sustainable hardwoods from managed forests, and custom-forged metals that age
+                        gracefully over time. But it's not just about the rarity of the materials; it's about how they
+                        interact.
+                    </p>
+                    <p>
+                        The cold touch of stone against the warmth of hand-treated timber creates a tactile narrative
+                        that unfolds as you move through a room. This sensory experience is the hallmark of a Jezery
+                        home—a constant dialogue between the raw and the refined.
+                    </p>
+
+                    <h2 class="text-2xl md:text-3xl font-serif font-black text-brand mb-8 mt-16 md:mt-24 leading-tight">
+                        Technology as an Invisible <span class="italic text-accent">Concierge</span>
+                    </h2>
+
+                    <p>
+                        The integration of AI and IoT in luxury homes has reached a point where technology is almost
+                        invisible. Smart systems anticipate needs, adjusting temperature and lighting based on the time
+                        of day and the resident's mood.
+                    </p>
+
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-12">
+                        <li
+                            class="flex items-start gap-4 p-5 md:p-6 bg-soft rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand mb-1">Biophilic Design</h4>
+                                <p class="text-xs md:text-sm text-gray-600 mb-0">Nature integrated into urban living.
+                                </p>
+                            </div>
+                        </li>
+                        <li
+                            class="flex items-start gap-4 p-5 md:p-6 bg-soft rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-accent flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-users-viewfinder"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand mb-1">Micro-Communities</h4>
+                                <p class="text-xs md:text-sm text-gray-600 mb-0">Exclusive shared private amenities.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <h2 class="text-2xl md:text-3xl font-serif font-black text-brand mb-8 mt-16 md:mt-24 leading-tight">
+                        Investment in <span class="italic text-accent">Experience</span>
+                    </h2>
+                    <p>
+                        Ultimately, choosing a home in today's market is an investment in a specific way of life. The
+                        resale value of a property is no longer tied solely to its square footage but to the "lifestyle
+                        ROI" it provides. Homes that offer seamless integration with high-end services, unparalleled
+                        privacy, and a clear architectural identity are those that will stand the test of time.
+                    </p>
+
+                    <div class="my-12 md:my-16 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+                        <div class="rounded-2xl overflow-hidden aspect-square shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80"
+                                class="w-full h-full object-cover" alt="Detail 1">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden aspect-square shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"
+                                class="w-full h-full object-cover" alt="Detail 2">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden aspect-square shadow-lg col-span-2 lg:col-span-1">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dcea4db0d?auto=format&fit=crop&w=600&q=80"
+                                class="w-full h-full object-cover" alt="Detail 3">
+                        </div>
+                    </div>
+
+                    <p>
+                        As Dubai continues to evolve, the definition of luxury will continue to expand. The future of
+                        luxury living is not just about where you live, but how you live. At Jezery, we are proud to be
+                        leading this transformation, one masterpiece at a time.
+                    </p>
+
+                    <!-- Author Box -->
+                    <div
+                        class="mt-16 md:mt-24 pt-10 md:pt-12 border-t border-gray-100 flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                        <div
+                            class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-brand flex items-center justify-center border-4 border-soft flex-shrink-0">
+                            <i class="fas fa-building text-2xl md:text-3xl text-white"></i>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <p class="text-[9px] md:text-[10px] uppercase font-bold text-accent tracking-[0.3em] mb-1">
+                                Written By</p>
+                            <h3 class="text-xl md:text-2xl font-serif font-black text-brand mb-2">Jezery</h3>
+                            <p class="text-gray-500 text-xs md:text-sm max-w-md">Leading expert in Dubai's real estate
+                                market and
+                                architectural consultancy, dedicated to excellence at Jezery.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Related Stories -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-12 py-20 md:py-32">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+                <div class="text-center md:text-left">
+                    <span class="text-accent font-bold uppercase tracking-[0.3em] text-[10px]">Keep Reading</span>
+                    <h2 class="text-3xl md:text-6xl font-serif italic font-black text-brand mt-2 leading-tight">
+                        Recommended <span class="not-italic text-accent">Stories.</span></h2>
+                </div>
+                <a href="#"
+                    class="mx-auto md:mx-0 px-8 py-4 border-2 border-brand text-brand font-bold uppercase tracking-widest text-[10px] hover:bg-brand hover:text-white transition-all duration-500 rounded-full">Explore
+                    All Blogs</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+                <!-- Blog Card 1 -->
+                <div class="group cursor-pointer">
+                    <div class="rounded-[2rem] overflow-hidden aspect-video mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Related post">
+                        <div
+                            class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                    <span class="text-accent font-bold uppercase tracking-widest text-[10px]">Real Estate</span>
+                    <h3
+                        class="text-xl md:text-2xl font-serif font-black text-brand mt-2 group-hover:text-accent transition-colors leading-tight">
+                        Investment Strategies for the Dubai Market in 2025</h3>
+                </div>
+                <!-- Blog Card 2 -->
+                <div class="group cursor-pointer">
+                    <div class="rounded-[2rem] overflow-hidden aspect-video mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Related post">
+                        <div
+                            class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                    <span class="text-accent font-bold uppercase tracking-widest text-[10px]">Lifestyle</span>
+                    <h3
+                        class="text-xl md:text-2xl font-serif font-black text-brand mt-2 group-hover:text-accent transition-colors leading-tight">
+                        Hidden Gems: The Most Exclusive Enclaves in the UAE</h3>
+                </div>
+                <!-- Blog Card 3 -->
+                <div class="group cursor-pointer sm:col-span-2 md:col-span-1">
+                    <div class="rounded-[2rem] overflow-hidden aspect-video mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Related post">
+                        <div
+                            class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                    <span class="text-accent font-bold uppercase tracking-widest text-[10px]">Architecture</span>
+                    <h3
+                        class="text-xl md:text-2xl font-serif font-black text-brand mt-2 group-hover:text-accent transition-colors leading-tight">
+                        The Rise of Biophilic Skyscrapers in Downtown</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Minimal -->
+        <section class="max-w-5xl mx-auto px-4 md:px-6 mb-20 md:mb-32">
+            <div class="bg-brand rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-accent/20 rounded-full blur-[100px]"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-accent/10 rounded-full blur-[100px]"></div>
+                <div class="relative z-10">
+                    <h2 class="text-2xl md:text-5xl font-serif italic text-white mb-8">Stay inspired by <span
+                            class="not-italic text-accent">the extraordinary.</span></h2>
+                    <form class="max-w-md mx-auto">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="email" placeholder="Email address"
+                                class="flex-grow bg-white/10 border border-white/20 rounded-full px-6 py-4 text-white placeholder:text-white/40 focus:outline-none focus:border-accent transition-all text-sm">
+                            <button type="submit"
+                                class="bg-accent text-white font-bold uppercase tracking-widest text-[10px] px-8 py-4 rounded-full hover:bg-white hover:text-brand transition-all duration-500">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SEO Optimized Footer -->
+    <footer class="bg-brand text-white pt-32 pb-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <!-- Main Footer Content -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-24 mb-24">
+                <!-- Column 1: Brand -->
+                <div class="reveal">
+                    <a href="home.html" class="inline-block mb-10 group">
+                        <img src="logo_icon.svg" alt="Jezery Iconic Brand Mark"
+                            class="w-20 h-20 transition-all duration-700 group-hover:rotate-[360deg] opacity-80 group-hover:opacity-100">
+                    </a>
+                    <p class="text-white/50 text-base leading-relaxed font-light mb-8 max-w-sm">
+                        Crafting a legacy of architectural excellence and luxury living in Dubai. Jezery brings
+                        visionary residential masterpieces to life with unparalleled precision.
+                    </p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-white/30 hover:text-accent transition-colors text-xl"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white/30 hover:text-accent transition-colors text-xl"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-white/30 hover:text-accent transition-colors text-xl"><i
+                                class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Collection -->
+                <div class="reveal" style="transition-delay: 100ms">
+                    <h4 class="text-accent text-[10px] font-black uppercase tracking-[0.4em] mb-10">Our Collection</h4>
+                    <ul class="space-y-6 text-sm font-bold tracking-widest uppercase">
+                        <li><a href="projects.html" class="text-white/60 hover:text-white transition-colors">Residential
+                                Towers</a></li>
+                        <li><a href="projects.html" class="text-white/60 hover:text-white transition-colors">Exclusive
+                                Mansions</a></li>
+                        <li><a href="projects.html" class="text-white/60 hover:text-white transition-colors">Coastal
+                                Retreats</a></li>
+                        <li><a href="projects.html" class="text-white/60 hover:text-white transition-colors">Urban
+                                Masterpieces</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company -->
+                <div class="reveal" style="transition-delay: 200ms">
+                    <h4 class="text-accent text-[10px] font-black uppercase tracking-[0.4em] mb-10">Company</h4>
+                    <ul class="space-y-6 text-sm font-bold tracking-widest uppercase">
+                        <li><a href="about.html" class="text-white/60 hover:text-white transition-colors">Our Vision</a>
+                        </li>
+                        <li><a href="blog.html" class="text-white/60 hover:text-white transition-colors">The Journal</a>
+                        </li>
+                        <li><a href="contact.html" class="text-white/60 hover:text-white transition-colors">Careers</a>
+                        </li>
+                        <li><a href="contact.html" class="text-white/60 hover:text-white transition-colors">Contact
+                                Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="reveal" style="transition-delay: 300ms">
+                    <h4 class="text-accent text-[10px] font-black uppercase tracking-[0.4em] mb-10">Newsletter</h4>
+                    <p class="text-white/50 text-sm mb-8 font-light italic">Subscribe to receive exclusive previews of
+                        upcoming projects.</p>
+                    <form class="flex border-b border-white/20 pb-4">
+                        <input type="email" placeholder="Your email address"
+                            class="bg-transparent text-white placeholder:text-white/30 border-none outline-none flex-grow font-serif italic text-sm py-2">
+                        <button
+                            class="text-accent font-black uppercase tracking-widest text-[10px] hover:text-white transition-colors">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Footer bar -->
+            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-white/20 text-[9px] font-bold tracking-[0.2em] uppercase">
+                    © 2026 Jezery Real Estate Development. All rights reserved. Registered in Dubai, UAE.
+                </p>
+                <div class="flex gap-10 text-[9px] font-black uppercase tracking-[0.2em] text-white/20">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        // Mobile Menu
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                menuIcon.classList.replace('fa-bars-staggered', 'fa-times');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                menuIcon.classList.replace('fa-times', 'fa-bars-staggered');
+                document.body.style.overflow = '';
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-xl', 'py-4', 'lg:py-4');
+                navbar.classList.remove('py-6', 'lg:py-8');
+                if (navLinks) {
+                    navLinks.classList.add('text-brand');
+                    navLinks.classList.remove('text-white');
+                }
+                menuToggle.classList.add('text-brand');
+                menuToggle.classList.remove('text-white');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-xl', 'py-4', 'lg:py-4');
+                navbar.classList.add('py-6', 'lg:py-8');
+                if (navLinks) {
+                    navLinks.classList.remove('text-brand');
+                    navLinks.classList.add('text-white');
+                }
+                menuToggle.classList.remove('text-brand');
+                menuToggle.classList.add('text-white');
+            }
+
+            // Reading Progress
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / totalHeight) * 100;
+            const progressFill = document.getElementById('progressFill');
+            if (progressFill) progressFill.style.height = `${progress}%`;
+        });
+
+        // Intersection Observer for Reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

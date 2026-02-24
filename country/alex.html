@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubai: The Global Real Estate Powerhouse | Alex Homes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0A2540',
+                        accent: '#B8904D',
+                        soft: '#F4F7F9'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(10, 37, 64, 0) 0%, rgba(10, 37, 64, 0.8) 100%);
+        }
+
+        .nav-link {
+            @apply relative text-gray-400 hover:text-black transition-colors;
+        }
+
+        .nav-link::after {
+            content: '';
+            @apply absolute bottom-[-4px] left-0 w-0 h-[2px] bg-black transition-all duration-300;
+        }
+
+        .nav-link:hover::after {
+            @apply w-full;
+        }
+
+        .article-content p {
+            @apply text-gray-600 text-lg leading-relaxed mb-8 font-medium;
+        }
+
+        .article-content h2 {
+            @apply text-3xl font-black text-brand mt-20 mb-10 border-l-4 border-accent pl-6;
+        }
+
+        .stat-card {
+            @apply p-8 bg-white border border-gray-100 rounded-[2.5rem] shadow-xl shadow-brand/5 hover:translate-y-[-8px] transition-all duration-500;
+        }
+
+        .district-card {
+            @apply relative overflow-hidden rounded-[3rem] aspect-[4/5] group;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 selection:bg-brand selection:text-white font-sans">
+
+    <!-- ✅ AUTHENTIC ALEX HOMES HEADER -->
+    <nav class="w-full bg-white/95 backdrop-blur-md py-1 border-b border-gray-50 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <!-- Logo Group -->
+            <div class="flex items-center">
+                <img src="../alex.png" class="h-20 w-auto" alt="Logo">
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center gap-10 text-[15px] font-semibold">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/Offplan-project" class="nav-link">Properties</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/Contact" class="nav-link">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleSidebar(true)"
+                class="lg:hidden w-12 h-12 flex items-center justify-center rounded-2xl bg-gray-50 hover:bg-gray-100 transition-all text-black">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobileSidebar" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-brand/40 backdrop-blur-md" onclick="toggleSidebar(false)"></div>
+        <div
+            class="absolute inset-y-0 right-0 w-full max-w-sm bg-white shadow-2xl flex flex-col p-8 font-black text-2xl gap-8">
+            <a href="/" class="hover:text-accent transition">Home</a>
+            <a href="/Offplan-project" class="hover:text-accent transition">Properties</a>
+            <a href="/about" class="hover:text-accent transition">About</a>
+            <a href="/Contact" class="hover:text-accent transition">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="h-[80vh] relative flex items-end">
+        <img src="../pexels-jdgromov-4502720.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Dubai">
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 pb-16 relative w-full text-white">
+            <span
+                class="inline-block px-5 py-2 bg-accent text-white text-[10px] font-black uppercase tracking-[0.4em] rounded-full mb-10">Destination
+                Masterclass</span>
+            <h1 class="text-5xl md:text-8xl font-black leading-[0.85] tracking-tighter mb-10">Dubai: The<br><span
+                    class="text-accent underline decoration-white/20 underline-offset-8">Future</span> Island.</h1>
+            <p class="text-xl md:text-3xl text-white/70 max-w-3xl font-medium leading-relaxed">Analyzing the ecosystem
+                of the world's most aggressive real estate market and why it remains the #1 choice for global
+                billionaires.</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <main class="max-w-7xl mx-auto px-6 lg:px-12 py-32">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+            <!-- Sidebar Stats (Stays Top/Left) -->
+            <aside class="lg:col-span-4 space-y-12">
+                <div class="sticky top-32">
+                    <div class="mb-12">
+                        <span class="text-xs font-black uppercase tracking-[0.4em] text-accent">Market
+                            Performance</span>
+                        <h3 class="text-3xl font-black text-brand mt-4">By the Numbers</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="stat-card">
+                            <div class="text-5xl font-black text-brand mb-2">35k+</div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Transactions (Q1
+                                2026)</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-5xl font-black text-brand mb-2">0%</div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Personal Income
+                                Tax</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-5xl font-black text-brand mb-2">USD</div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Pegged Stability
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 p-10 bg-brand rounded-[3rem] text-white">
+                        <h4 class="text-xl font-black mb-4">Investment Guide</h4>
+                        <p class="text-white/60 text-sm leading-relaxed mb-8">Download our exclusive 2026 Dubai Real
+                            Estate whitepaper for a detailed district analysis.</p>
+                        <button
+                            class="w-full py-4 bg-accent text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-white hover:text-brand transition-all">Download
+                            PDF</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Long-form Article -->
+            <div class="lg:col-span-8 article-content">
+                <div class="flex items-center gap-4 mb-16">
+                    <div class="w-12 h-1 bg-accent"></div>
+                    <span class="text-xs font-black uppercase tracking-[0.4em] text-brand/30">Chapter I: The Economic
+                        Engine</span>
+                </div>
+
+                <p class="text-2xl font-black text-brand leading-tight mb-12">Dubai is no longer just a temporary hub
+                    for expatriates. It has transitioned into a "Forever City"—a primary residence for the world's most
+                    successful entrepreneurs and visionaries.</p>
+
+                <p>The economic landscape of Dubai is built on a foundation of radical transparency. Through the Dubai
+                    Land Department (DLD) and the REST app, every transaction is publicly recorded, providing a level of
+                    market clarity that rivals New York or London. This data-driven approach has eliminated the "opacity
+                    premium" often found in emerging markets.</p>
+
+                <h2>Residency: The Golden Visa Revolution</h2>
+                <p>The introduction of the 10-year Golden Visa has been the single most significant factor in
+                    stabilizing the Dubai property market. By decoupling residency from employment, the UAE has invited
+                    long-term capital to settle. Investors purchasing property valued at AED 2 million or more (approx.
+                    USD $545,000) are eligible for this prestigious status, granting them and their families a secure
+                    future in the Emirates.</p>
+
+                <div class="my-20 aspect-video rounded-[4rem] overflow-hidden shadow-2xl relative">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&q=80&w=1600"
+                        class="w-full h-full object-cover" alt="Dubai Marina">
+                    <div class="absolute inset-0 bg-brand/10"></div>
+                </div>
+
+                <h2>District Spotlight: Where to Invest?</h2>
+                <p>Each neighborhood in Dubai offers a distinct investment profile. Depending on your goals—be it high
+                    rental yields or long-term capital appreciation—certain areas stand out in 2026.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-16">
+                    <div class="district-card">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2s]"
+                            alt="Downtown">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand to-transparent opacity-80"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h4 class="text-2xl font-black mb-2">Downtown Dubai</h4>
+                            <p class="text-xs font-bold text-accent uppercase tracking-widest">The High Yield Hub</p>
+                        </div>
+                    </div>
+                    <div class="district-card">
+                        <img src="https://images.unsplash.com/photo-1512253022256-19f4cb92a4dc?auto=format&fit=crop&q=80&w=800"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2s]"
+                            alt="Palm Jumeirah">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand to-transparent opacity-80"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <!-- <h4 class="text-2xl font-black mb-2">Palm Jumeirah</h4> -->
+                            <!-- <p class="text-xs font-bold text-accent uppercase tracking-widest">Ultra-Luxury Capital</p> -->
+                        </div>
+                    </div>
+                </div>
+
+                <p>Downtown remains the beating heart for short-term rentals, driven by global tourism. Meanwhile, the
+                    Palm Jumeirah continues to break records for price-per-square-foot, serving as the ultimate
+                    repository for high-net-worth wealth preservation.</p>
+
+                <h2>A Sustainable Future: Dubai 2040</h2>
+                <p>The Dubai 2040 Urban Master Plan is not just a directive; it is a complete reimagining of the city’s
+                    footprint. The plan focuses on doubling the green and recreational areas, ensuring that 55% of the
+                    population lives within 800 meters of a main public transport station. For property owners, this
+                    means that sustainability and "walkability" will be the primary drivers of value over the next two
+                    decades.</p>
+
+                <div
+                    class="mt-24 p-12 bg-gray-50 rounded-[3rem] border border-gray-100 flex flex-col md:flex-row items-center gap-10">
+                    <div
+                        class="w-24 h-24 bg-brand rounded-full flex items-center justify-center text-white text-3xl shrink-0">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-black text-brand mb-4">Partner with Alex Homes</h4>
+                        <p class="text-gray-500 font-medium mb-6">Our senior advisors have over 20 years of combined
+                            experience in the Dubai market. We don't just sell property; we build investment strategies.
+                        </p>
+                        <a href="/Contact"
+                            class="text-accent font-black uppercase tracking-widest text-xs border-b-2 border-accent pb-1">Speak
+                            to a Senior Advisor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ✅ AUTHENTIC ALEX HOMES FOOTER -->
+    <footer class="bg-black text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Branding -->
+                <div class="space-y-6">
+                    <a href="/" class="flex items-center gap-3">
+                        <img src="../alex.png" alt="Alex Homes" class="h-10 w-auto brightness-0 invert">
+                        <h1 class="text-2xl font-extrabold tracking-tight text-white leading-none">ALEX HOMES</h1>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Leading real estate agency in Dubai, providing premium properties and expert investment
+                        solutions tailored to your unique lifestyle.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition text-white">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-4 text-gray-400 text-sm font-medium">
+                        <li><a href="/" class="hover:text-white transition">Home</a></li>
+                        <li><a href="/Offplan-project" class="hover:text-white transition">Properties</a></li>
+                        <li><a href="/developers" class="hover:text-white transition">Developers</a></li>
+                        <li><a href="/Services" class="hover:text-white transition">Our Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Expertise -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Expertise</h3>
+                    <ul class="space-y-4 text-gray-400 text-sm font-medium">
+                        <li>Luxury Villas</li>
+                        <li>Modern Apartments</li>
+                        <li>Off-Plan Projects</li>
+                        <li>Commercial Spaces</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact Us</h3>
+                    <ul class="space-y-6 text-gray-400 text-sm font-medium">
+                        <li class="flex items-start gap-4">
+                            <i class="fas fa-location-dot mt-1 text-accent"></i>
+                            <span>Office 123, Luxury Tower,<br>Business Bay, Dubai, UAE</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fas fa-phone text-accent"></i>
+                            <span>+971 58 880 4071</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-500 text-xs">© 2026 Alex Homes Real Estate. All Rights Reserved.</p>
+                <div class="flex items-center gap-6 text-xs text-gray-500">
+                    <a href="/privacy-policy" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                    class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-accent transition text-white border border-white/10 group">
+                    <i class="fas fa-arrow-up group-hover:-translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSidebar(show) {
+            const s = document.getElementById('mobileSidebar');
+            if (show) s.classList.remove('hidden');
+            else s.classList.add('hidden');
+        }
+    </script>
+</body>
+
+</html>
